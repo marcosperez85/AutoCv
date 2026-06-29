@@ -92,19 +92,25 @@ class ProfileUpdate(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     """Página principal - Dashboard."""
-    return templates.TemplateResponse("index.html", {
-        "request": request,
-        "page": "dashboard"
-    })
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "page": "dashboard"
+        }
+    )
 
 
 @app.get("/profile", response_class=HTMLResponse)
 async def profile_page(request: Request):
     """Página de perfil."""
-    return templates.TemplateResponse("profile.html", {
-        "request": request,
-        "page": "profile"
-    })
+    return templates.TemplateResponse(
+        request = request,
+        name = "profile.html",
+        context = {
+            "page": "profile"
+        }    
+    )
 
 
 @app.get("/search", response_class=HTMLResponse)
