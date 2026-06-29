@@ -141,19 +141,25 @@ async def jobs_page(request: Request):
 @app.get("/generated", response_class=HTMLResponse)
 async def generated_page(request: Request):
     """Página de CVs generados."""
-    return templates.TemplateResponse("generated.html", {
-        "request": request,
-        "page": "generated"
-    })
+    return templates.TemplateResponse(
+        request = request,
+        name = "generated.html",
+        context = {
+            "page": "generated"
+        } 
+    )
 
 
 @app.get("/settings", response_class=HTMLResponse)
 async def settings_page(request: Request):
     """Página de configuración."""
-    return templates.TemplateResponse("settings.html", {
-        "request": request,
-        "page": "settings"
-    })
+    return templates.TemplateResponse(
+        request = request,
+        name = "settings.html",
+        context = {
+            "page": "settings"
+        } 
+    )
 
 
 # ============================================================================
