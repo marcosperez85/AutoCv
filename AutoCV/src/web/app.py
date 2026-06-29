@@ -129,10 +129,13 @@ async def search_page(request: Request):
 @app.get("/jobs", response_class=HTMLResponse)
 async def jobs_page(request: Request):
     """Página de ofertas."""
-    return templates.TemplateResponse("jobs.html", {
-        "request": request,
-        "page": "jobs"
-    })
+    return templates.TemplateResponse(
+        request = request,
+        name = "jobs.html",
+        context = {
+            "page": "jobs"
+        }
+    )
 
 
 @app.get("/generated", response_class=HTMLResponse)
