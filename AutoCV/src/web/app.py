@@ -116,10 +116,14 @@ async def profile_page(request: Request):
 @app.get("/search", response_class=HTMLResponse)
 async def search_page(request: Request):
     """Página de búsqueda."""
-    return templates.TemplateResponse("search.html", {
-        "request": request,
-        "page": "search"
-    })
+    return templates.TemplateResponse(
+        request = request,
+        name = "search.html",
+        context = {
+            "page": "search"
+        }
+        
+    )
 
 
 @app.get("/jobs", response_class=HTMLResponse)
